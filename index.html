@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Plus - Student Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            flex: 1;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Navigation Styles */
+        nav {
+            background: #2c3e50;
+            padding: 15px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style-type: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 15px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: #3498db;
+        }
+        
+        /* Main Content Styles */
+        main {
+            padding: 40px;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 5px solid #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e0e0e0;
+            font-size: 4rem;
+            color: #3498db;
+        }
+        
+        .profile-info h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .intro {
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            color: #444;
+        }
+        
+        /* GitHub Link */
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        
+        .github-link:hover {
+            background: #555;
+        }
+        
+        .github-icon {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        li {
+            background: white;
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid #3498db;
+        }
+        
+        li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Product Showcase */
+        .product-showcase {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .product-image {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 250px;
+            background: #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Aside Section */
+        aside {
+            background: #e8f4fc;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        aside h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-showcase {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Plan Plus</h1>
+            <p class="tagline">Comprehensive Student Management System for Modern Educational Institutions</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#reports">Reports</a></li>
+                <li><a href="#students">Students</a></li>
+                <li><a href="#faculty">Faculty</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <section class="content">
+                <article class="profile-section">
+                    <div class="profile-img">
+                        <span>🎓</span>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2>About Our System</h2>
+                        <p class="intro">
+                            EduTrack Pro is a comprehensive student management system designed to streamline
+                            administrative tasks, enhance communication, and improve educational outcomes.
+                            Our platform serves over 500 educational institutions worldwide.
+                        </p>
+                        
+                        <a href="https://github.com/Plan Plus" class="github-link" target="_blank">
+                            <span class="github-icon">📂</span> View our GitHub Repository
+                        </a>
+                        
+                        <div class="stats">
+                            <div class="stat-card">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Institutions</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">50K+</div>
+                                <div class="stat-label">Students</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">98%</div>
+                                <div class="stat-label">Satisfaction</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <section class="features-section" id="features">
+                    <h2>System Features</h2>
+                    <p>EduTrack Pro offers a comprehensive suite of tools to manage all aspects of student administration:</p>
+                    
+                    <ul>
+                        <li>
+                            <div class="feature-icon">1</div>
+                            <div>
+                                <strong>Student Records Management</strong> - Complete digital student profiles with academic history, attendance, and personal information
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon">2</div>
+                            <div>
+                                <strong>Gradebook & Assessment</strong> - Track student performance, calculate grades, and generate progress reports
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon">3</div>
+                            <div>
+                                <strong>Attendance Tracking</strong> - Monitor student attendance with automated notifications for absences
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon">4</div>
+                            <div>
+                                <strong>Timetable Management</strong> - Create and manage class schedules, room assignments, and teacher timetables
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon">5</div>
+                            <div>
+                                <strong>Parent & Student Portals</strong> - Secure online access for parents and students to view grades, attendance, and announcements
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </section>
+            
+            <section class="product-showcase">
+                <article class="product-image">
+                    <h3>Student Dashboard Preview</h3>
+                    <div class="image-placeholder">
+                        [Student Dashboard Interface]
+                    </div>
+                    <p>Our intuitive student dashboard provides easy access to grades, assignments, and schedules.</p>
+                </article>
+                
+                <article class="product-image">
+                    <h3>Mobile App Interface</h3>
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Plan Plus mobile application interface on a smartphone">
+                    <p>Access Plan Plus on-the-go with our fully responsive mobile application.</p>
+                </article>
+            </section>
+            
+            <aside>
+                <h3>Why Choose Plan Plus?</h3>
+                <p>Our system is trusted by educational institutions worldwide because of our commitment to:</p>
+                <ul>
+                    <li>Data security and privacy protection</li>
+                    <li>Intuitive user experience for all stakeholders</li>
+                    <li>Continuous updates and feature improvements</li>
+                    <li>24/7 customer support and training resources</li>
+                </ul>
+                <p>Join the hundreds of institutions that have transformed their administrative processes with Plan Plus.</p>
+            </aside>
+        </main>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@plan plus.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#features" style="color: white;">Features</a></p>
+                    <p><a href="#dashboard" style="color: white;">Dashboard</a></p>
+                    <p><a href="#students" style="color: white;">Students</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>Twitter: @Plan Plus</p>
+                    <p>LinkedIn: @Plan Plus</p>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 Plan Plus. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
